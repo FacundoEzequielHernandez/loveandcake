@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#1a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Love & Cake">
+<title>Love & Cake — Pastelería Artesanal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf4f7;
+    --bg2: #f7e8ee;
+    --dark: #1a0a0f;
+    --wine: #6b1a2e;
+    --wine2: #9b2d47;
+    --rose: #d4718a;
+    --rose2: #f0a8b8;
+    --rose3: #fce4ec;
+    --gold: #c9964a;
+    --text: #1a0a0f;
+    --muted: #8a6070;
+    --border: #eacdd5;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    padding: 52px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(180,60,90,0.2) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 60%, rgba(201,150,74,0.1) 0%, transparent 55%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--rose2);
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 12vw, 4.8rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+    position: relative;
+    letter-spacing: -1px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--rose2);
+  }
+
+  .hero-amp {
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 300;
+  }
+
+  .hero-tagline {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-top: 14px;
+    position: relative;
+    text-transform: uppercase;
+  }
+
+  .hero-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+    position: relative;
+  }
+
+  .hero-ornament::before, .hero-ornament::after {
+    content: '';
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,150,74,0.6));
+  }
+  .hero-ornament::after { background: linear-gradient(90deg, rgba(201,150,74,0.6), transparent); }
+  .hero-ornament span { color: var(--gold); font-size: 0.7rem; letter-spacing: 3px; }
+
+  /* ── NAV ── */
+  .nav {
+    display: flex;
+    background: var(--wine);
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(26,10,15,0.2);
+  }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    padding: 15px 18px;
+    background: none;
+    border: none;
+    color: rgba(252,228,236,0.65);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    flex: 1;
+    text-align: center;
+  }
+
+  .nav-btn:hover { color: var(--rose3); }
+  .nav-btn.active { color: var(--white); border-bottom-color: var(--rose2); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 30px 20px 100px; }
+  .section.active { display: block; animation: fadeUp 0.3s ease; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--wine);
+    margin-bottom: 4px;
+    line-height: 1.1;
+  }
+
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.83rem;
+    margin-bottom: 24px;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* ── AVISO MENÚ DINÁMICO ── */
+  .aviso-card {
+    background: linear-gradient(135deg, var(--wine), var(--wine2));
+    border-radius: 18px;
+    padding: 22px 20px;
+    margin-bottom: 24px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .aviso-card::before {
+    content: '🎂';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3.5rem;
+    opacity: 0.15;
+  }
+
+  .aviso-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .aviso-texto {
+    font-size: 0.82rem;
+    font-weight: 300;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+
+  /* ── CATEGORÍAS DE CONSULTA ── */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .cat-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    box-shadow: 0 2px 10px rgba(107,26,46,0.06);
+  }
+
+  .cat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(107,26,46,0.1); }
+  .cat-card.selected { border-color: var(--rose); background: var(--rose3); }
+
+  .cat-emoji { font-size: 2rem; margin-bottom: 8px; }
+
+  .cat-nombre {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--wine);
+    margin-bottom: 3px;
+  }
+
+  .cat-desc {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  /* ── CONSULTA LIBRE ── */
+  .consulta-box {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(107,26,46,0.06);
+  }
+
+  .consulta-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  /* ── FORM ── */
+  .form-group { margin-bottom: 16px; }
+
+  .form-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--rose);
+    background: white;
+  }
+
+  .form-textarea { resize: none; line-height: 1.5; }
+
+  /* ── BOTONES ── */
+  .whatsapp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 100px;
+    padding: 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .whatsapp-btn:hover { background: #128C7E; transform: scale(1.02); }
+
+  .btn-secondary {
+    width: 100%;
+    background: none;
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: 13px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--rose); color: var(--wine); }
+
+  /* ── INFO ── */
+  .info-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(107,26,46,0.06);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .info-icon {
+    font-size: 1.4rem;
+    width: 42px;
+    height: 42px;
+    background: var(--rose3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .info-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  .info-value {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .info-value strong { font-weight: 700; color: var(--wine); }
+
+  .horario-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .horario-row:last-child { border: none; padding-bottom: 0; }
+  .horario-dia { color: var(--muted); font-weight: 400; }
+  .horario-tiempo { color: var(--wine); font-weight: 700; font-size: 0.82rem; }
+  .horario-cerrado { color: var(--rose); font-weight: 400; }
+
+  /* ── INSTAGRAM LINK ── */
+  .ig-card {
+    background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(131,58,180,0.25);
+  }
+
+  .ig-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(131,58,180,0.3); }
+
+  .ig-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .ig-text { color: white; }
+  .ig-text strong { display: block; font-size: 0.92rem; font-weight: 700; }
+  .ig-text span { font-size: 0.78rem; opacity: 0.85; }
+
+  /* ── BADGE DISPONIBILIDAD ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--rose3);
+    color: var(--wine);
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .badge::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--rose);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* ── SELECCIÓN DISPLAY ── */
+  .seleccion-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    min-height: 20px;
+  }
+
+  .chip {
+    background: var(--wine);
+    color: white;
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chip button {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Pastelería Artesanal · Bolívar</div>
+  <h1>Love <span class="hero-amp">&</span> <em>Cake</em></h1>
+  <div class="hero-tagline">Hecho con amor · cada día</div>
+  <div class="hero-ornament"><span>✦ ✦ ✦</span></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('consulta')">🎂 Pedidos</button>
+  <button class="nav-btn" onclick="showSection('reserva')">📅 Reservas</button>
+  <button class="nav-btn" onclick="showSection('info')">📍 Info</button>
+</nav>
+
+<!-- ═══ SECCIÓN: CONSULTA / PEDIDO ═══ -->
+<div id="sec-consulta" class="section active">
+  <div class="section-title">¿Qué se te <em>antoja</em>?</div>
+  <div class="section-sub">Nuestros productos varían cada día según disponibilidad. ¡Consultanos y te contamos qué tenemos hoy!</div>
+
+  <div class="aviso-card">
+    <div class="aviso-titulo">🌟 Menú del día</div>
+    <div class="aviso-texto">Elaboramos nuestros productos artesanalmente cada jornada. Seguinos en Instagram para ver las novedades de hoy, o escribinos directamente.</div>
+  </div>
+
+  <div class="badge">Tomando pedidos ahora</div>
+
+  <div style="margin-bottom: 20px;">
+    <div class="consulta-label" style="margin-bottom:12px">¿Qué te interesa? (opcional)</div>
+    <div class="cat-grid" id="cat-grid">
+      <div class="cat-card" onclick="toggleCat(this, 'Tortas y pasteles')">
+        <div class="cat-emoji">🎂</div>
+        <div class="cat-nombre">Tortas</div>
+        <div class="cat-desc">Cumpleaños, celebraciones</div>
+      </div>
+      <div class="cat-card" onclick="toggleCat(this, 'Alfajores y cookies')">
+        <div class="cat-emoji">🍪</div>
+        <div class="cat-nombre">Alfajores</div>
+        <div class="cat-desc">Artesanales con DDL</div>
+      </div>
+      <div class="cat-card" onclick="toggleCat(this, 'Facturas y medialunas')">
+        <div class="cat-emoji">🥐</div>
+        <div class="cat-nombre">Facturas</div>
+        <div class="cat-desc">Recién horneadas</div>
+      </div>
+      <div class="cat-card" onclick="toggleCat(this, 'Cupcakes y muffins')">
+        <div class="cat-emoji">🧁</div>
+        <div class="cat-nombre">Cupcakes</div>
+        <div class="cat-desc">Con cobertura artesanal</div>
+      </div>
+      <div class="cat-card" onclick="toggleCat(this, 'Cheesecakes y tartas')">
+        <div class="cat-emoji">🍰</div>
+        <div class="cat-nombre">Cheesecakes</div>
+        <div class="cat-desc">Frías y al horno</div>
+      </div>
+      <div class="cat-card" onclick="toggleCat(this, 'Bombones y chocolates')">
+        <div class="cat-emoji">🍫</div>
+        <div class="cat-nombre">Chocolates</div>
+        <div class="cat-desc">Bombones artesanales</div>
+      </div>
+    </div>
+
+    <div class="seleccion-chips" id="chips"></div>
+  </div>
+
+  <div class="consulta-box">
+    <div class="consulta-label">Tu nombre</div>
+    <input type="text" class="form-input" id="c-nombre" placeholder="María García" style="margin-bottom:14px">
+    <div class="consulta-label">¿Algo más que quieras aclarar? (opcional)</div>
+    <textarea class="form-textarea" id="c-detalle" rows="2" placeholder="Ej: necesito para hoy, soy celíaca, cuánto sale..."></textarea>
+  </div>
+
+  <button class="whatsapp-btn" onclick="enviarConsulta()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Consultar disponibilidad por WhatsApp
+  </button>
+</div>
+
+<!-- ═══ SECCIÓN: RESERVA ═══ -->
+<div id="sec-reserva" class="section">
+  <div class="section-title">Reservá tu <em>pedido</em></div>
+  <div class="section-sub">Para fechas especiales te recomendamos reservar con anticipación. Así nos aseguramos de tener todo listo para vos.</div>
+
+  <div class="form-group">
+    <label class="form-label">Tu nombre</label>
+    <input type="text" class="form-input" id="r-nombre" placeholder="María García">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Tu WhatsApp</label>
+    <input type="tel" class="form-input" id="r-tel" placeholder="2396 123456">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Fecha que necesitás el pedido</label>
+    <input type="date" class="form-input" id="r-fecha">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Ocasión</label>
+    <select class="form-select" id="r-ocasion">
+      <option value="">Seleccioná...</option>
+      <option>Cumpleaños</option>
+      <option>Casamiento</option>
+      <option>Baby shower</option>
+      <option>Bautismo / Comunión</option>
+      <option>Aniversario</option>
+      <option>Evento</option>
+      <option>Otro</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-label">¿Qué necesitás?</label>
+    <textarea class="form-textarea" id="r-detalle" rows="3" placeholder="Ej: Torta de cumpleaños para 20 personas, temática princesas, con dulce de leche..."></textarea>
+  </div>
+  <div class="form-group">
+    <label class="form-label">¿Pasás a buscar o necesitás envío?</label>
+    <select class="form-select" id="r-entrega">
+      <option value="retiro">Paso a buscar al local</option>
+      <option value="envio">Necesito envío (consultar zona)</option>
+    </select>
+  </div>
+
+  <button class="whatsapp-btn" onclick="enviarReserva()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Enviar reserva por WhatsApp
+  </button>
+  <button class="btn-secondary" onclick="showSection('consulta')">← Volver</button>
+</div>
+
+<!-- ═══ SECCIÓN: INFO ═══ -->
+<div id="sec-info" class="section">
+  <div class="section-title">Encontranos <em>aquí</em></div>
+  <div class="section-sub">En el corazón de Bolívar, con amor desde siempre.</div>
+
+  <a href="https://www.instagram.com/pastelerialoveandcake/" target="_blank" class="ig-card">
+    <div class="ig-icon">📸</div>
+    <div class="ig-text">
+      <strong>@pastelerialoveandcake</strong>
+      <span>Seguinos para ver el menú del día</span>
+    </div>
+  </a>
+
+  <div class="info-card">
+    <div class="info-icon">📍</div>
+    <div>
+      <div class="info-label">Dirección</div>
+      <div class="info-value"><strong>Alsina 455</strong><br>San Carlos de Bolívar, Bs. As.</div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-icon">🕐</div>
+    <div style="flex:1">
+      <div class="info-label">Horarios de atención</div>
+      <div class="horario-row">
+        <span class="horario-dia">Jueves a Lunes</span>
+        <div>
+          <div class="horario-tiempo">9:30 — 13:00 hs</div>
+          <div class="horario-tiempo">17:30 — 21:00 hs</div>
+        </div>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Martes y Miércoles</span>
+        <span class="horario-cerrado">Cerrado</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-icon">📞</div>
+    <div>
+      <div class="info-label">WhatsApp</div>
+      <div class="info-value"><strong>2396 458428</strong></div>
+    </div>
+  </div>
+
+  <button class="whatsapp-btn" onclick="window.open('https://wa.me/5492396458428','_blank')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Escribinos por WhatsApp
+  </button>
+</div>
+
+<script>
+const WHATSAPP = '5492396458428';
+let categorias = [];
+
+function toggleCat(el, nombre) {
+  el.classList.toggle('selected');
+  if (categorias.includes(nombre)) {
+    categorias = categorias.filter(c => c !== nombre);
+  } else {
+    categorias.push(nombre);
+  }
+  renderChips();
+}
+
+function renderChips() {
+  const chips = document.getElementById('chips');
+  chips.innerHTML = categorias.map(c => `
+    <div class="chip">${c} <button onclick="removeChip('${c}')">✕</button></div>
+  `).join('');
+}
+
+function removeChip(nombre) {
+  categorias = categorias.filter(c => c !== nombre);
+  // deseleccionar la card correspondiente
+  document.querySelectorAll('.cat-card').forEach(card => {
+    if (card.querySelector('.cat-nombre').textContent === nombre.split(' ')[0]) {
+      card.classList.remove('selected');
+    }
+  });
+  renderChips();
+}
+
+function enviarConsulta() {
+  const nombre  = document.getElementById('c-nombre').value.trim();
+  const detalle = document.getElementById('c-detalle').value.trim();
+
+  let texto = `Hola Love & Cake! 👋\n\n`;
+  if (nombre) texto += `Soy *${nombre}*.\n`;
+
+  if (categorias.length > 0) {
+    texto += `Me interesa consultar sobre: ${categorias.join(', ')}.\n`;
+  } else {
+    texto += `Quiero consultar qué tienen disponible hoy.\n`;
+  }
+
+  if (detalle) texto += `\n${detalle}`;
+
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank');
+}
+
+function enviarReserva() {
+  const nombre  = document.getElementById('r-nombre').value.trim();
+  const tel     = document.getElementById('r-tel').value.trim();
+  const fecha   = document.getElementById('r-fecha').value;
+  const ocasion = document.getElementById('r-ocasion').value;
+  const detalle = document.getElementById('r-detalle').value.trim();
+  const entrega = document.getElementById('r-entrega').value;
+
+  if (!nombre || !fecha || !detalle) {
+    alert('Por favor completá nombre, fecha y descripción del pedido.');
+    return;
+  }
+
+  let texto = `Hola Love & Cake! Quiero hacer una *reserva* 🎂\n\n`;
+  texto += `👤 *${nombre}*\n`;
+  if (tel)    texto += `📞 ${tel}\n`;
+  texto += `📅 Fecha: ${fecha}\n`;
+  if (ocasion) texto += `🎉 Ocasión: ${ocasion}\n`;
+  texto += `📝 ${detalle}\n`;
+  texto += `🚗 Entrega: ${entrega === 'retiro' ? 'Paso a buscar' : 'Necesito envío'}`;
+
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank');
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  const idx = ['consulta','reserva','info'].indexOf(id);
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
